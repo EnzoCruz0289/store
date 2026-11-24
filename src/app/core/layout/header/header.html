@@ -1,0 +1,37 @@
+<header class="border-b bg-white">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+    <a routerLink="/" class="text-xl font-bold">MiTienda</a>
+
+    <button
+      type="button"
+      class="md:hidden rounded border px-3 py-1"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Abrir menú"
+      (click)="toggleMenu()"
+    >
+      Menú
+    </button>
+
+    <nav class="hidden gap-6 md:flex" aria-label="Categorías">
+      @for (category of categories; track category.slug) {
+        <a
+          [routerLink]="['/categoria', category.slug]"
+          routerLinkActive="font-semibold text-indigo-600"
+          class="hover:text-indigo-600"
+        >
+          {{ category.name }}
+        </a>
+      }
+    </nav>
+  </div>
+
+  @if (menuOpen()) {
+    <nav class="flex flex-col gap-3 border-t px-4 py-3 md:hidden" aria-label="Categorías móvil">
+      @for (category of categories; track category.slug) {
+        <a [routerLink]="['/categoria', category.slug]" (click)="toggleMenu()">
+          {{ category.name }}
+        </a>
+      }
+    </nav>
+  }
+</header>
