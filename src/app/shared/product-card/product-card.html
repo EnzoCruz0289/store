@@ -1,0 +1,15 @@
+<article class="overflow-hidden rounded-lg border bg-white shadow-sm">
+  <img
+    [src]="product().image"
+    [alt]="product().name"
+    loading="lazy"
+    class="aspect-[4/3] w-full object-cover"
+  />
+  <div class="space-y-1 p-4">
+    <h2 class="font-semibold">{{ product().name }}</h2>
+    <p class="text-sm text-gray-600">{{ product().description }}</p>
+    <p class="pt-2 text-lg font-bold text-indigo-600">
+      {{ product().price | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}
+    </p>
+  </div>
+</article>
