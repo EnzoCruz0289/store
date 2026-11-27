@@ -1,0 +1,27 @@
+@if (product(); as p) {
+  <a [routerLink]="['/categoria', p.categorySlug]" class="text-sm text-indigo-600 hover:underline">
+    ← Volver a la categoría
+  </a>
+
+  <div class="mt-4 grid gap-8 md:grid-cols-2">
+    <img [src]="p.image" [alt]="p.name" class="w-full rounded-lg object-cover" />
+
+    <div class="space-y-4">
+      <h1 class="text-2xl font-bold">{{ p.name }}</h1>
+      <p class="text-2xl font-bold text-indigo-600">
+        {{ p.price | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}
+      </p>
+      <p class="text-gray-700">{{ p.description }}</p>
+
+      @if (p.material) {
+        <p><span class="font-semibold">Material:</span> {{ p.material }}</p>
+      }
+      @if (p.notes) {
+        <p><span class="font-semibold">Observaciones:</span> {{ p.notes }}</p>
+      }
+    </div>
+  </div>
+} @else if (product() === undefined) {
+  <h1 class="text-2xl font-bold">Producto no encontrado</h1>
+  <a routerLink="/" class="text-indigo-600 hover:underline">Volver al inicio</a>
+}
