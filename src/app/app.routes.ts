@@ -18,6 +18,11 @@ export const routes: Routes = [
     import('./features/product-detail/product-detail').then((m) => m.ProductDetail),
   },
   {
+  path: 'carrito',
+  title: 'Carrito',
+  loadComponent: () => import('./features/cart/cart').then((m) => m.Cart),
+  },
+  {
     path: '**',
     title: 'No encontrado',
     loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFound),

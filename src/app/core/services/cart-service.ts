@@ -40,6 +40,26 @@ export class CartService {
     });
   }
 
+    changeQuantity(productId: number, delta: number): void {
+    this._items.update((items) =>
+      items
+        .map((item) =>
+          item.product.id === productId
+            ? { ...item, quantity: item.quantity + delta }
+            : item,
+        )
+        .filter((item) => item.quantity > 0),
+    );
+  }
+
+  remove(productId: number): void {
+    this._items.update((items) => items.filter((item) => item.product.id !== productId));
+  }
+
+  clear(): void {
+    this._items.set([]);
+  }
+
   private load(): CartItem[] {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);

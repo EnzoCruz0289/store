@@ -1,0 +1,70 @@
+<h1 class="text-2xl font-bold">Tu carrito</h1>
+
+@if (cart.items().length > 0) {
+  <ul class="mt-6 divide-y rounded-lg border bg-white">
+    @for (item of cart.items(); track item.product.id) {
+      <li class="flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
+        <img
+          [src]="item.product.image"
+          [alt]="item.product.name"
+          class="h-20 w-28 rounded object-cover"
+        />
+
+        <div class="flex-1">
+          <a [routerLink]="['/producto', item.product.id]" class="font-semibold hover:underline">
+            {{ item.product.name }}
+          </a>
+          <p class="text-sm text-gray-600">
+            {{ item.product.price | currency: 'COP' : 'symbol-narrow' : '1.0-0' }} c/u
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            class="h-8 w-8 rounded border hover:bg-gray-100"
+            [attr.aria-label]="'Quitar una unidad de ' + item.product.name"
+            (click)="cart.changeQuantity(item.product.id, -1)"
+          >
+            −
+          </button>
+          <span class="w-6 text-center" aria-live="polite">{{ item.quantity }}</span>
+          <button
+            type="button"
+            class="h-8 w-8 rounded border hover:bg-gray-100"
+            [attr.aria-label]="'Agregar una unidad de ' + item.product.name"
+            (click)="cart.changeQuantity(item.product.id, 1)"
+          >
+            +
+          </button>
+        </div>
+
+        <p class="w-28 text-right font-semibold">
+          {{ item.product.price * item.quantity | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}
+        </p>
+
+        <button
+          type="button"
+          class="text-sm text-red-600 hover:underline"
+          (click)="cart.remove(item.product.id)"
+        >
+          Eliminar
+        </button>
+      </li>
+    }
+  </ul>
+
+  <div class="mt-6 flex flex-col items-end gap-3">
+    <p class="text-xl font-bold">
+      Total: {{ cart.totalPrice() | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}
+    </p>
+    <button type="button" class="text-sm text-gray-600 hover:underline" (click)="cart.clear()">
+      Vaciar carrito
+    </button>
+  </div>
+} @else {
+  <p class="mt-6 text-gray-600">Tu carrito está vacío.</p>
+  <a routerLink="/" class="mt-2 inline-block text-indigo-600 hover:underline">
+    Seguir comprando
+  </a>
+}
