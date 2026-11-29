@@ -1,7 +1,9 @@
 <header class="border-b bg-white">
   <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
     <a routerLink="/" class="text-xl font-bold">MiTienda</a>
-
+    <span class="text-sm font-medium" aria-live="polite">
+  Carrito ({{ cart.totalItems() }})
+</span>
     <button
       type="button"
       class="md:hidden rounded border px-3 py-1"

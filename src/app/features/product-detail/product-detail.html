@@ -19,6 +19,13 @@
       @if (p.notes) {
         <p><span class="font-semibold">Observaciones:</span> {{ p.notes }}</p>
       }
+      <button
+  type="button"
+  class="rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700"
+  (click)="addToCart(p)"
+>
+  Agregar al carrito
+</button>
     </div>
   </div>
 } @else if (product() === undefined) {
