@@ -1,0 +1,153 @@
+@if (orderNumber(); as number) {
+  <section class="mx-auto max-w-xl text-center">
+    <h1 class="text-2xl font-bold">¡Gracias por tu compra!</h1>
+    <p class="mt-2 text-gray-700">
+      Tu pedido <span class="font-semibold">{{ number }}</span> fue registrado por un total de
+      {{ orderTotal() | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}.
+    </p>
+    <a routerLink="/" class="mt-4 inline-block text-indigo-600 hover:underline">Volver al inicio</a>
+  </section>
+} @else if (cart.items().length === 0) {
+  <h1 class="text-2xl font-bold">Checkout</h1>
+  <p class="mt-4 text-gray-600">No tienes productos en el carrito.</p>
+  <a routerLink="/" class="mt-2 inline-block text-indigo-600 hover:underline">Seguir comprando</a>
+} @else {
+  <h1 class="text-2xl font-bold">Finalizar compra</h1>
+
+  <div class="mt-6 grid gap-8 md:grid-cols-3">
+    <form
+      class="space-y-4 md:col-span-2"
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      novalidate
+    >
+      <div>
+        <label for="fullName" class="block text-sm font-medium">Nombre completo</label>
+        <input
+          id="fullName"
+          type="text"
+          formControlName="fullName"
+          autocomplete="name"
+          class="mt-1 w-full rounded border px-3 py-2"
+        />
+        @if (hasError('fullName', 'required')) {
+          <p class="mt-1 text-sm text-red-600" role="alert">El nombre es obligatorio.</p>
+        } @else if (hasError('fullName', 'minlength')) {
+          <p class="mt-1 text-sm text-red-600" role="alert">Escribe al menos 3 caracteres.</p>
+        }
+      </div>
+
+      <div>
+        <label for="email" class="block text-sm font-medium">Correo electrónico</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          class="mt-1 w-full rounded border px-3 py-2"
+        />
+        @if (hasError('email', 'required')) {
+          <p class="mt-1 text-sm text-red-600" role="alert">El correo es obligatorio.</p>
+        } @else if (hasError('email', 'email')) {
+          <p class="mt-1 text-sm text-red-600" role="alert">Escribe un correo válido.</p>
+        }
+      </div>
+
+      <div>
+        <label for="phone" class="block text-sm font-medium">Celular</label>
+        <input
+          id="phone"
+          type="tel"
+          formControlName="phone"
+          autocomplete="tel"
+          placeholder="3001234567"
+          class="mt-1 w-full rounded border px-3 py-2"
+        />
+        @if (hasError('phone', 'required')) {
+          <p class="mt-1 text-sm text-red-600" role="alert">El celular es obligatorio.</p>
+        } @else if (hasError('phone', 'pattern')) {
+          <p class="mt-1 text-sm text-red-600" role="alert">
+            Debe tener 10 dígitos y empezar por 3.
+          </p>
+        }
+      </div>
+
+      <div>
+        <label for="address" class="block text-sm font-medium">Dirección</label>
+        <input
+          id="address"
+          type="text"
+          formControlName="address"
+          autocomplete="street-address"
+          class="mt-1 w-full rounded border px-3 py-2"
+        />
+        @if (hasError('address', 'required')) {
+          <p class="mt-1 text-sm text-red-600" role="alert">La dirección es obligatoria.</p>
+        } @else if (hasError('address', 'minlength')) {
+          <p class="mt-1 text-sm text-red-600" role="alert">Escribe una dirección completa.</p>
+        }
+      </div>
+
+      <div>
+        <label for="city" class="block text-sm font-medium">Ciudad</label>
+        <input
+          id="city"
+          type="text"
+          formControlName="city"
+          autocomplete="address-level2"
+          class="mt-1 w-full rounded border px-3 py-2"
+        />
+        @if (hasError('city', 'required')) {
+          <p class="mt-1 text-sm text-red-600" role="alert">La ciudad es obligatoria.</p>
+        }
+      </div>
+
+      <div>
+        <label for="notes" class="block text-sm font-medium">Observaciones (opcional)</label>
+        <textarea
+          id="notes"
+          rows="3"
+          formControlName="notes"
+          class="mt-1 w-full rounded border px-3 py-2"
+        ></textarea>
+      </div>
+
+      <fieldset>
+        <legend class="text-sm font-medium">Método de pago</legend>
+        <label class="mt-2 flex items-center gap-2">
+          <input type="radio" value="cod" formControlName="paymentMethod" />
+          Pago contra entrega
+        </label>
+        <label class="mt-1 flex items-center gap-2">
+          <input type="radio" value="transfer" formControlName="paymentMethod" />
+          Transferencia bancaria
+        </label>
+      </fieldset>
+
+      <button
+        type="submit"
+        class="rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700"
+      >
+        Confirmar pedido
+      </button>
+    </form>
+
+    <aside class="h-fit rounded-lg border bg-white p-4">
+      <h2 class="font-semibold">Resumen</h2>
+      <ul class="mt-3 space-y-2 text-sm">
+        @for (item of cart.items(); track item.product.id) {
+          <li class="flex justify-between gap-2">
+            <span>{{ item.product.name }} × {{ item.quantity }}</span>
+            <span>
+              {{ item.product.price * item.quantity | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}
+            </span>
+          </li>
+        }
+      </ul>
+      <p class="mt-4 flex justify-between border-t pt-3 font-bold">
+        <span>Total</span>
+        <span>{{ cart.totalPrice() | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</span>
+      </p>
+    </aside>
+  </div>
+}

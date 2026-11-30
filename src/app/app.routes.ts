@@ -23,6 +23,11 @@ export const routes: Routes = [
   loadComponent: () => import('./features/cart/cart').then((m) => m.Cart),
   },
   {
+  path: 'checkout',
+  title: 'Finalizar compra',
+  loadComponent: () => import('./features/checkout/checkout').then((m) => m.Checkout),
+  },
+  {
     path: '**',
     title: 'No encontrado',
     loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFound),
