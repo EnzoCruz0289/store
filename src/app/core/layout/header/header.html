@@ -1,23 +1,6 @@
 <header class="border-b bg-white">
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
     <a routerLink="/" class="text-xl font-bold">MiTienda</a>
-    <a
-      routerLink="/carrito"
-      routerLinkActive="font-semibold text-indigo-600"
-      class="text-sm font-medium hover:text-indigo-600"
-      aria-live="polite"
-    >
-      Carrito ({{ cart.totalItems() }})
-    </a>
-    <button
-      type="button"
-      class="md:hidden rounded border px-3 py-1"
-      [attr.aria-expanded]="menuOpen()"
-      aria-label="Abrir menú"
-      (click)="toggleMenu()"
-    >
-      Menú
-    </button>
 
     <nav class="hidden gap-6 md:flex" aria-label="Categorías">
       @for (category of categories; track category.slug) {
@@ -30,6 +13,46 @@
         </a>
       }
     </nav>
+
+    <div class="flex items-center gap-4 text-sm">
+      <a
+        routerLink="/carrito"
+        routerLinkActive="font-semibold text-indigo-600"
+        class="font-medium hover:text-indigo-600"
+        aria-live="polite"
+      >
+        Carrito ({{ cart.totalItems() }})
+      </a>
+
+      @if (auth.ready()) {
+        @if (auth.user(); as user) {
+          <span class="hidden max-w-40 truncate text-gray-600 lg:inline" [title]="user.email">
+            {{ user.email }}
+          </span>
+          <button type="button" class="hover:underline" (click)="signOut()">
+            Cerrar sesión
+          </button>
+        } @else {
+          <a routerLink="/login" class="hover:text-indigo-600">Iniciar sesión</a>
+          <a
+            routerLink="/registro"
+            class="rounded bg-indigo-600 px-3 py-1.5 text-white hover:bg-indigo-700"
+          >
+            Registrarse
+          </a>
+        }
+      }
+
+      <button
+        type="button"
+        class="rounded border px-3 py-1 md:hidden"
+        [attr.aria-expanded]="menuOpen()"
+        aria-label="Abrir menú"
+        (click)="toggleMenu()"
+      >
+        Menú
+      </button>
+    </div>
   </div>
 
   @if (menuOpen()) {

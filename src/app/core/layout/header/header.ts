@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CATEGORIES } from '../../config/categories';
+import { AuthService } from '../../services/auth-service';
 import { CartService } from '../../services/cart-service';
 
 @Component({
@@ -10,10 +11,18 @@ import { CartService } from '../../services/cart-service';
 })
 export class Header {
   protected readonly categories = CATEGORIES;
-  protected readonly menuOpen = signal(false);
   protected readonly cart = inject(CartService);
+  protected readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+  protected readonly menuOpen = signal(false);
 
   protected toggleMenu(): void {
     this.menuOpen.update((open) => !open);
+  }
+
+  protected async signOut(): Promise<void> {
+    await this.auth.signOut();
+    this.menuOpen.set(false);
+    await this.router.navigateByUrl('/');
   }
 }

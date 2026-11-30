@@ -28,6 +28,17 @@ export const routes: Routes = [
   loadComponent: () => import('./features/checkout/checkout').then((m) => m.Checkout),
   },
   {
+  path: 'login',
+  title: 'Iniciar sesión',
+  loadComponent: () => import('./features/auth/login/login').then((m) => m.Login),
+  },
+  {
+    path: 'registro',
+    title: 'Crear cuenta',
+    loadComponent: () =>
+      import('./features/auth/register/register').then((m) => m.Register),
+  },
+  {
     path: '**',
     title: 'No encontrado',
     loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFound),
