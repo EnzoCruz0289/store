@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { adminGuard } from './core/guards/auth-guards';
+import { adminGuard, authGuard } from './core/guards/auth-guards';
 
 export const routes: Routes = [
   {
@@ -26,7 +26,14 @@ export const routes: Routes = [
   {
   path: 'checkout',
   title: 'Finalizar compra',
+  canActivate: [authGuard],
   loadComponent: () => import('./features/checkout/checkout').then((m) => m.Checkout),
+  },
+  {
+  path: 'mis-pedidos',
+  title: 'Mis pedidos',
+  canActivate: [authGuard],
+  loadComponent: () => import('./features/orders/my-orders/my-orders').then((m) => m.MyOrders),
   },
   {
   path: 'login',

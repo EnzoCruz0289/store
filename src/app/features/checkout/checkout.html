@@ -1,11 +1,36 @@
 @if (orderNumber(); as number) {
   <section class="mx-auto max-w-xl text-center">
-    <h1 class="text-2xl font-bold">¡Gracias por tu compra!</h1>
+    <h1 class="text-2xl font-bold">¡Pedido registrado!</h1>
     <p class="mt-2 text-gray-700">
-      Tu pedido <span class="font-semibold">{{ number }}</span> fue registrado por un total de
-      {{ orderTotal() | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}.
+      Tu pedido <span class="font-semibold">{{ number }}</span> por un total de
+      {{ orderTotal() | currency: 'COP' : 'symbol-narrow' : '1.0-0' }} quedó guardado.
     </p>
-    <a routerLink="/" class="mt-4 inline-block text-indigo-600 hover:underline">Volver al inicio</a>
+
+    @if (whatsappUrl(); as url) {
+      <p class="mt-4 text-gray-700">
+        Falta un último paso: envíanos el pedido por WhatsApp para coordinar el pago y el envío.
+      </p>
+      <a
+        [href]="url"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-4 inline-block rounded-lg bg-green-600 px-6 py-3 font-semibold text-white hover:bg-green-700"
+      >
+        Enviar pedido por WhatsApp
+      </a>
+    } @else if (!submitting()) {
+      <p class="mt-4 text-gray-700">
+        No pudimos preparar el enlace de WhatsApp. Tu pedido está guardado: encuéntralo en
+        «Mis pedidos» para enviarlo desde allí.
+      </p>
+    } @else {
+      <p class="mt-4 text-gray-600">Preparando tu mensaje de WhatsApp...</p>
+    }
+
+    <div class="mt-6 space-x-4 text-sm">
+      <a routerLink="/mis-pedidos" class="text-indigo-600 hover:underline">Ver mis pedidos</a>
+      <a routerLink="/" class="text-indigo-600 hover:underline">Volver al inicio</a>
+    </div>
   </section>
 } @else if (cart.items().length === 0) {
   <h1 class="text-2xl font-bold">Checkout</h1>
@@ -13,6 +38,9 @@
   <a routerLink="/" class="mt-2 inline-block text-indigo-600 hover:underline">Seguir comprando</a>
 } @else {
   <h1 class="text-2xl font-bold">Finalizar compra</h1>
+  <p class="mt-1 text-sm text-gray-600">
+    Comprarás con la cuenta <span class="font-semibold">{{ auth.user()?.email }}</span>.
+  </p>
 
   <div class="mt-6 grid gap-8 md:grid-cols-3">
     <form
@@ -34,22 +62,6 @@
           <p class="mt-1 text-sm text-red-600" role="alert">El nombre es obligatorio.</p>
         } @else if (hasError('fullName', 'minlength')) {
           <p class="mt-1 text-sm text-red-600" role="alert">Escribe al menos 3 caracteres.</p>
-        }
-      </div>
-
-      <div>
-        <label for="email" class="block text-sm font-medium">Correo electrónico</label>
-        <input
-          id="email"
-          type="email"
-          formControlName="email"
-          autocomplete="email"
-          class="mt-1 w-full rounded border px-3 py-2"
-        />
-        @if (hasError('email', 'required')) {
-          <p class="mt-1 text-sm text-red-600" role="alert">El correo es obligatorio.</p>
-        } @else if (hasError('email', 'email')) {
-          <p class="mt-1 text-sm text-red-600" role="alert">Escribe un correo válido.</p>
         }
       </div>
 
@@ -122,13 +134,24 @@
           <input type="radio" value="transfer" formControlName="paymentMethod" />
           Transferencia bancaria
         </label>
+        <p class="mt-2 text-sm text-gray-600">
+          El pago no se hace en la página: al confirmar, te enviaremos a WhatsApp para
+          coordinarlo.
+        </p>
       </fieldset>
+
+      @if (errorMessage(); as message) {
+        <p class="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700" role="alert">
+          {{ message }}
+        </p>
+      }
 
       <button
         type="submit"
-        class="rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700"
+        [disabled]="submitting()"
+        class="rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
       >
-        Confirmar pedido
+        {{ submitting() ? 'Registrando pedido...' : 'Confirmar pedido' }}
       </button>
     </form>
 
