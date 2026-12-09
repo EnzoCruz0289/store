@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth-service';
@@ -12,6 +12,8 @@ export class Login {
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+
+  readonly returnUrl = input<string>();
 
   protected readonly loading = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
@@ -43,6 +45,9 @@ export class Login {
       this.errorMessage.set(error);
       return;
     }
-    await this.router.navigateByUrl('/');
+
+    const target = this.returnUrl();
+    const isSafe = !!target && target.startsWith('/') && !target.startsWith('//');
+    await this.router.navigateByUrl(isSafe ? target : '/');
   }
 }

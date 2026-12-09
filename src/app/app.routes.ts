@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from './core/guards/auth-guards';
 
 export const routes: Routes = [
   {
@@ -38,6 +39,31 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/auth/register/register').then((m) => m.Register),
   },
+  {
+    path: 'admin',
+    title: 'Administración',
+    canActivate: [adminGuard],
+    children: [
+    {
+      path: '',
+      title: 'Productos',
+      loadComponent: () =>
+        import('./features/admin/admin-products/admin-products').then((m) => m.AdminProducts),
+    },
+    {
+      path: 'productos/nuevo',
+      title: 'Nuevo producto',
+      loadComponent: () =>
+        import('./features/admin/product-form/product-form').then((m) => m.ProductForm),
+    },
+    {
+      path: 'productos/:id/editar',
+      title: 'Editar producto',
+      loadComponent: () =>
+        import('./features/admin/product-form/product-form').then((m) => m.ProductForm),
+    },
+  ],
+},
   {
     path: '**',
     title: 'No encontrado',

@@ -13,16 +13,25 @@ export class AuthService {
 
   private readonly _session = signal<Session | null>(null);
   private readonly _ready = signal(false);
+  private readonly initialized: Promise<void>;
 
   readonly ready = this._ready.asReadonly();
   readonly user = computed<User | null>(() => this._session()?.user ?? null);
   readonly isLoggedIn = computed(() => this.user() !== null);
+  readonly isAdmin = computed(() => this.user()?.app_metadata?.['role'] === 'admin');
 
   constructor() {
-    this.supabase.auth.onAuthStateChange((_event, session) => {
-      this._session.set(session);
-      this._ready.set(true);
+    this.initialized = new Promise<void>((resolve) => {
+      this.supabase.auth.onAuthStateChange((_event, session) => {
+        this._session.set(session);
+        this._ready.set(true);
+        resolve();
+      });
     });
+  }
+
+  whenReady(): Promise<void> {
+    return this.initialized;
   }
 
   async signUp(email: string, password: string): Promise<SignUpResult> {

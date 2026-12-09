@@ -8,3 +8,4 @@ export interface Product {
   material?: string;
   notes?: string;
 }
+export type ProductInput = Omit<Product, 'id'>;

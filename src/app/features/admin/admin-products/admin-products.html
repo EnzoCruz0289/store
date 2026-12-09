@@ -1,0 +1,72 @@
+<div class="flex items-center justify-between gap-4">
+  <h1 class="text-2xl font-bold">Productos</h1>
+  <a
+    routerLink="/admin/productos/nuevo"
+    class="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700"
+  >
+    Nuevo producto
+  </a>
+</div>
+
+@if (errorMessage(); as message) {
+  <p class="mt-4 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700" role="alert">
+    {{ message }}
+  </p>
+}
+
+@if (items(); as list) {
+  @if (list.length > 0) {
+    <div class="mt-6 overflow-x-auto rounded-lg border bg-white">
+      <table class="w-full text-left text-sm">
+        <thead class="border-b bg-gray-50 text-gray-600">
+          <tr>
+            <th class="p-3">Imagen</th>
+            <th class="p-3">Nombre</th>
+            <th class="p-3">Categoría</th>
+            <th class="p-3 text-right">Precio</th>
+            <th class="p-3"><span class="sr-only">Acciones</span></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y">
+          @for (product of list; track product.id) {
+            <tr>
+              <td class="p-3">
+                <img
+                  [src]="product.image"
+                  [alt]="product.name"
+                  loading="lazy"
+                  class="h-12 w-16 rounded object-cover"
+                />
+              </td>
+              <td class="p-3 font-medium">{{ product.name }}</td>
+              <td class="p-3">{{ categoryName(product.categorySlug) }}</td>
+              <td class="p-3 text-right">
+                {{ product.price | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}
+              </td>
+              <td class="space-x-3 whitespace-nowrap p-3 text-right">
+                <a
+                  [routerLink]="['/admin/productos', product.id, 'editar']"
+                  class="text-indigo-600 hover:underline"
+                >
+                  Editar
+                </a>
+                <button
+                  type="button"
+                  class="text-red-600 hover:underline disabled:opacity-50"
+                  [disabled]="deletingId() === product.id"
+                  (click)="remove(product)"
+                >
+                  {{ deletingId() === product.id ? 'Eliminando...' : 'Eliminar' }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="mt-6 text-gray-600">Aún no hay productos. Crea el primero.</p>
+  }
+} @else {
+  <p class="mt-6 text-gray-600">Cargando productos...</p>
+}

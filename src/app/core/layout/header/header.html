@@ -29,6 +29,9 @@
           <span class="hidden max-w-40 truncate text-gray-600 lg:inline" [title]="user.email">
             {{ user.email }}
           </span>
+          @if (auth.isAdmin()) {
+  <a routerLink="/admin" class="font-medium text-indigo-600 hover:underline">Administración</a>
+}
           <button type="button" class="hover:underline" (click)="signOut()">
             Cerrar sesión
           </button>

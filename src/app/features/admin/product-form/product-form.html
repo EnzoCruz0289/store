@@ -1,0 +1,133 @@
+<a routerLink="/admin" class="text-sm text-indigo-600 hover:underline">← Volver a productos</a>
+<h1 class="mt-2 text-2xl font-bold">{{ isEdit() ? 'Editar producto' : 'Nuevo producto' }}</h1>
+
+@if (loadingProduct()) {
+  <p class="mt-6 text-gray-600">Cargando producto...</p>
+}
+
+<form class="mt-6 max-w-xl space-y-4" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div>
+    <label for="name" class="block text-sm font-medium">Nombre</label>
+    <input
+      id="name"
+      type="text"
+      formControlName="name"
+      class="mt-1 w-full rounded border px-3 py-2"
+    />
+    @if (hasError('name', 'required')) {
+      <p class="mt-1 text-sm text-red-600" role="alert">El nombre es obligatorio.</p>
+    } @else if (hasError('name', 'minlength')) {
+      <p class="mt-1 text-sm text-red-600" role="alert">Escribe al menos 3 caracteres.</p>
+    }
+  </div>
+
+  <div>
+    <label for="description" class="block text-sm font-medium">Descripción</label>
+    <textarea
+      id="description"
+      rows="3"
+      formControlName="description"
+      class="mt-1 w-full rounded border px-3 py-2"
+    ></textarea>
+    @if (hasError('description', 'required')) {
+      <p class="mt-1 text-sm text-red-600" role="alert">La descripción es obligatoria.</p>
+    } @else if (hasError('description', 'minlength')) {
+      <p class="mt-1 text-sm text-red-600" role="alert">Escribe al menos 10 caracteres.</p>
+    }
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="price" class="block text-sm font-medium">Precio (COP)</label>
+      <input
+        id="price"
+        type="number"
+        inputmode="numeric"
+        min="1"
+        step="1000"
+        formControlName="price"
+        class="mt-1 w-full rounded border px-3 py-2"
+      />
+      @if (hasError('price', 'required') || hasError('price', 'min')) {
+        <p class="mt-1 text-sm text-red-600" role="alert">Escribe un precio mayor a 0.</p>
+      }
+    </div>
+
+    <div>
+      <label for="categorySlug" class="block text-sm font-medium">Categoría</label>
+      <select
+        id="categorySlug"
+        formControlName="categorySlug"
+        class="mt-1 w-full rounded border px-3 py-2"
+      >
+        <option value="" disabled>Selecciona una categoría</option>
+        @for (category of categories; track category.slug) {
+          <option [value]="category.slug">{{ category.name }}</option>
+        }
+      </select>
+      @if (hasError('categorySlug', 'required')) {
+        <p class="mt-1 text-sm text-red-600" role="alert">Selecciona una categoría.</p>
+      }
+    </div>
+  </div>
+
+  <div>
+    <label for="material" class="block text-sm font-medium">Material (opcional)</label>
+    <input
+      id="material"
+      type="text"
+      formControlName="material"
+      class="mt-1 w-full rounded border px-3 py-2"
+    />
+  </div>
+
+  <div>
+    <label for="notes" class="block text-sm font-medium">Observaciones (opcional)</label>
+    <textarea
+      id="notes"
+      rows="2"
+      formControlName="notes"
+      class="mt-1 w-full rounded border px-3 py-2"
+    ></textarea>
+  </div>
+
+  <div>
+    <label for="image" class="block text-sm font-medium">
+      Imagen {{ isEdit() ? '(opcional: solo si quieres cambiarla)' : '' }}
+    </label>
+    <input
+      id="image"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      class="mt-1 block w-full text-sm"
+      (change)="onFileSelected($event)"
+    />
+    @if (processingImage()) {
+      <p class="mt-1 text-sm text-gray-600">Procesando imagen...</p>
+    }
+    @if (imageError(); as message) {
+      <p class="mt-1 text-sm text-red-600" role="alert">{{ message }}</p>
+    }
+    @if (previewUrl() ?? currentImage(); as source) {
+      <img
+        [src]="source"
+        alt="Vista previa de la imagen del producto"
+        class="mt-3 h-40 w-40 rounded border object-cover"
+      />
+    }
+  </div>
+
+  @if (errorMessage(); as message) {
+    <p class="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700" role="alert">
+      {{ message }}
+    </p>
+  }
+
+  <button
+    type="submit"
+    [disabled]="saving() || processingImage() || loadingProduct()"
+    class="rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+  >
+    {{ saving() ? 'Guardando...' : 'Guardar producto' }}
+  </button>
+</form>
