@@ -58,6 +58,12 @@ export const routes: Routes = [
         import('./features/admin/admin-products/admin-products').then((m) => m.AdminProducts),
     },
     {
+      path: 'pedidos',
+      title: 'Pedidos',
+      loadComponent: () =>
+        import('./features/admin/admin-orders/admin-orders').then((m) => m.AdminOrders),
+    },
+    {
       path: 'productos/nuevo',
       title: 'Nuevo producto',
       loadComponent: () =>

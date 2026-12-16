@@ -70,6 +70,30 @@
       }
     </div>
   </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="stock" class="block text-sm font-medium">Stock (unidades)</label>
+      <input
+        id="stock"
+        type="number"
+        inputmode="numeric"
+        min="0"
+        step="1"
+        formControlName="stock"
+        class="mt-1 w-full rounded border px-3 py-2"
+      />
+      @if (hasError('stock', 'required') || hasError('stock', 'min')) {
+        <p class="mt-1 text-sm text-red-600" role="alert">Escribe 0 o más unidades.</p>
+      }
+    </div>
+
+    <div class="flex items-end pb-2">
+      <label class="flex items-center gap-2 text-sm font-medium">
+        <input type="checkbox" formControlName="visible" />
+        Visible en la tienda
+      </label>
+    </div>
+  </div>
 
   <div>
     <label for="material" class="block text-sm font-medium">Material (opcional)</label>

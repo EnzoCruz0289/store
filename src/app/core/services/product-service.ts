@@ -12,6 +12,8 @@ interface ProductRow {
   image_url: string;
   material: string | null;
   notes: string | null;
+  stock: number;
+  visible: boolean;
 }
 
 function toProduct(row: ProductRow): Product {
@@ -24,6 +26,8 @@ function toProduct(row: ProductRow): Product {
     image: row.image_url,
     material: row.material ?? undefined,
     notes: row.notes ?? undefined,
+    stock: row.stock,
+    visible: row.visible,
   };
 }
 
@@ -36,6 +40,8 @@ function toRow(input: ProductInput) {
     image_url: input.image,
     material: input.material ?? null,
     notes: input.notes ?? null,
+    stock: input.stock,
+    visible: input.visible,
   };
 }
 
@@ -64,6 +70,7 @@ export class ProductService {
         .from('products')
         .select('*')
         .eq('category_slug', categorySlug)
+        .eq('visible', true)
         .order('id'),
     ).pipe(
       map(({ data, error }) => {
@@ -78,16 +85,11 @@ export class ProductService {
   }
 
   getById(id: number): Observable<Product | undefined> {
-    return from(this.supabase.from('products').select('*').eq('id', id).maybeSingle()).pipe(
-      map(({ data, error }) => {
-        if (error) throw error;
-        return data ? toProduct(data as ProductRow) : undefined;
-      }),
-      catchError((error) => {
-        console.error('No se pudo cargar el producto', error);
-        return of(undefined);
-      }),
-    );
+    return this.fetchOne(id, true);
+  }
+
+  getByIdAdmin(id: number): Observable<Product | undefined> {
+    return this.fetchOne(id, false);
   }
 
   async create(input: ProductInput): Promise<Product> {
@@ -111,6 +113,18 @@ export class ProductService {
     return toProduct(data as ProductRow);
   }
 
+  async setVisible(id: number, visible: boolean): Promise<void> {
+    const { data, error } = await this.supabase
+      .from('products')
+      .update({ visible })
+      .eq('id', id)
+      .select('id');
+    if (error) throw error;
+    if (!data || data.length === 0) {
+      throw new Error('No se actualizó ninguna fila.');
+    }
+  }
+
   async delete(id: number): Promise<void> {
     const { data, error } = await this.supabase
       .from('products')
@@ -121,5 +135,22 @@ export class ProductService {
     if (!data || data.length === 0) {
       throw new Error('No se eliminó ninguna fila.');
     }
+  }
+
+  private fetchOne(id: number, onlyVisible: boolean): Observable<Product | undefined> {
+    let query = this.supabase.from('products').select('*').eq('id', id);
+    if (onlyVisible) {
+      query = query.eq('visible', true);
+    }
+    return from(query.maybeSingle()).pipe(
+      map(({ data, error }) => {
+        if (error) throw error;
+        return data ? toProduct(data as ProductRow) : undefined;
+      }),
+      catchError((error) => {
+        console.error('No se pudo cargar el producto', error);
+        return of(undefined);
+      }),
+    );
   }
 }

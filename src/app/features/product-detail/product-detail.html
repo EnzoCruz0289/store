@@ -21,10 +21,11 @@
       }
       <button
   type="button"
-  class="rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700"
+  [disabled]="p.stock <= 0"
+  class="rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
   (click)="addToCart(p)"
 >
-  Agregar al carrito
+  {{ p.stock <= 0 ? 'Agotado' : 'Agregar al carrito' }}
 </button>
     </div>
   </div>

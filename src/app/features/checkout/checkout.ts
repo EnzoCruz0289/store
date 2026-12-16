@@ -99,6 +99,8 @@ export class Checkout {
         return 'Revisa los datos de envío: algún campo no es válido.';
       case 'invalid_items':
         return 'Tu carrito tiene cantidades no válidas.';
+      case 'insufficient_stock':
+        return 'No hay unidades suficientes de algún producto de tu carrito. Reduce la cantidad o elimínalo.';
       default:
         return 'No se pudo registrar el pedido. Inténtalo de nuevo.';
     }

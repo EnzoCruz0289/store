@@ -7,5 +7,8 @@ export interface Product {
   image: string;
   material?: string;
   notes?: string;
+  stock: number;
+  visible: boolean;
 }
+
 export type ProductInput = Omit<Product, 'id'>;

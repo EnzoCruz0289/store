@@ -1,0 +1,17 @@
+<nav class="mb-6 flex gap-6 border-b pb-3 text-sm" aria-label="Administración">
+  <a
+    routerLink="/admin"
+    routerLinkActive="font-semibold text-indigo-600"
+    [routerLinkActiveOptions]="{ exact: true }"
+    class="hover:text-indigo-600"
+  >
+    Productos
+  </a>
+  <a
+    routerLink="/admin/pedidos"
+    routerLinkActive="font-semibold text-indigo-600"
+    class="hover:text-indigo-600"
+  >
+    Pedidos
+  </a>
+</nav>

@@ -1,0 +1,126 @@
+<app-admin-nav />
+
+<h1 class="text-2xl font-bold">Pedidos</h1>
+
+<div class="mt-4 flex flex-wrap gap-2">
+  @for (option of filters; track option.value) {
+    <button
+      type="button"
+      class="rounded-full border px-3 py-1 text-sm"
+      [class.bg-indigo-600]="filter() === option.value"
+      [class.text-white]="filter() === option.value"
+      [attr.aria-pressed]="filter() === option.value"
+      (click)="filter.set(option.value)"
+    >
+      {{ option.label }}
+      @if (option.value === 'pending') {
+        ({{ pendingCount() }})
+      }
+    </button>
+  }
+</div>
+
+@if (errorMessage(); as message) {
+  <p class="mt-4 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700" role="alert">
+    {{ message }}
+  </p>
+}
+
+@if (visibleOrders(); as list) {
+  @if (list.length > 0) {
+    <ul class="mt-6 space-y-4">
+      @for (order of list; track order.id) {
+        <li class="rounded-lg border bg-white p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="font-semibold">{{ formatNumber(order.id) }}</p>
+            <span class="rounded px-2 py-0.5 text-sm {{ statusClasses[order.status] }}">
+              {{ statusLabels[order.status] }}
+            </span>
+          </div>
+          <p class="mt-1 text-sm text-gray-600">
+            {{ order.createdAt | date: 'medium' }} · {{ paymentLabels[order.paymentMethod] }}
+            @if (order.completedAt; as completedAt) {
+              · Completado el {{ completedAt | date: 'medium' }}
+            }
+          </p>
+
+          <div class="mt-3 grid gap-3 text-sm sm:grid-cols-2">
+            <div>
+              <p class="font-medium">{{ order.customerName }}</p>
+              <p>{{ order.phone }}</p>
+              <p class="text-gray-600">{{ order.customerEmail }}</p>
+            </div>
+            <div>
+              <p>{{ order.address }}</p>
+              <p>{{ order.city }}</p>
+              @if (order.notes; as notes) {
+                <p class="text-gray-600">Obs.: {{ notes }}</p>
+              }
+            </div>
+          </div>
+
+          <ul class="mt-3 space-y-1 border-t pt-3 text-sm">
+            @for (item of order.items; track $index) {
+              <li class="flex justify-between gap-2">
+                <span>{{ item.productName }} × {{ item.quantity }}</span>
+                <span>
+                  {{ item.unitPrice * item.quantity | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}
+                </span>
+              </li>
+            }
+          </ul>
+
+          <p class="mt-3 flex justify-between border-t pt-3 font-bold">
+            <span>Total</span>
+            <span>{{ order.total | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</span>
+          </p>
+
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            @if (order.status === 'pending') {
+              <button
+                type="button"
+                class="rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-50"
+                [disabled]="busyId() !== null"
+                (click)="run(order, 'complete')"
+              >
+                {{ busyId() === order.id ? 'Procesando...' : 'Marcar como completado' }}
+              </button>
+              <button
+                type="button"
+                class="text-sm text-red-600 hover:underline disabled:opacity-50"
+                [disabled]="busyId() !== null"
+                (click)="run(order, 'cancel')"
+              >
+                Cancelar pedido
+              </button>
+            } @else {
+              <button
+                type="button"
+                class="text-sm text-indigo-600 hover:underline disabled:opacity-50"
+                [disabled]="busyId() !== null"
+                (click)="run(order, 'reopen')"
+              >
+                Reabrir pedido
+              </button>
+            }
+
+            @if (order.contactUrl; as url) {
+              <a
+                [href]="url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm text-green-700 hover:underline"
+              >
+                Escribir al cliente
+              </a>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="mt-6 text-gray-600">No hay pedidos en este filtro.</p>
+  }
+} @else {
+  <p class="mt-6 text-gray-600">Cargando pedidos...</p>
+}

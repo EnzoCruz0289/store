@@ -1,3 +1,5 @@
+<app-admin-nav />
+
 <div class="flex items-center justify-between gap-4">
   <h1 class="text-2xl font-bold">Productos</h1>
   <a
@@ -24,12 +26,14 @@
             <th class="p-3">Nombre</th>
             <th class="p-3">Categoría</th>
             <th class="p-3 text-right">Precio</th>
+            <th class="p-3 text-right">Stock</th>
+            <th class="p-3">Estado</th>
             <th class="p-3"><span class="sr-only">Acciones</span></th>
           </tr>
         </thead>
         <tbody class="divide-y">
           @for (product of list; track product.id) {
-            <tr>
+            <tr [class.opacity-60]="!product.visible">
               <td class="p-3">
                 <img
                   [src]="product.image"
@@ -43,6 +47,10 @@
               <td class="p-3 text-right">
                 {{ product.price | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}
               </td>
+              <td class="p-3 text-right" [class.font-semibold]="product.stock <= 0">
+                {{ product.stock <= 0 ? 'Agotado' : product.stock }}
+              </td>
+              <td class="p-3">{{ product.visible ? 'Visible' : 'Oculto' }}</td>
               <td class="space-x-3 whitespace-nowrap p-3 text-right">
                 <a
                   [routerLink]="['/admin/productos', product.id, 'editar']"
@@ -52,11 +60,19 @@
                 </a>
                 <button
                   type="button"
+                  class="text-gray-700 hover:underline disabled:opacity-50"
+                  [disabled]="busyId() === product.id"
+                  (click)="toggleVisible(product)"
+                >
+                  {{ product.visible ? 'Ocultar' : 'Mostrar' }}
+                </button>
+                <button
+                  type="button"
                   class="text-red-600 hover:underline disabled:opacity-50"
-                  [disabled]="deletingId() === product.id"
+                  [disabled]="busyId() === product.id"
                   (click)="remove(product)"
                 >
-                  {{ deletingId() === product.id ? 'Eliminando...' : 'Eliminar' }}
+                  Eliminar
                 </button>
               </td>
             </tr>

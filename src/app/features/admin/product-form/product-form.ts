@@ -53,6 +53,8 @@ export class ProductForm {
     categorySlug: ['', [Validators.required]],
     material: [''],
     notes: [''],
+    stock: [0, [Validators.required, Validators.min(0)]],
+    visible: [true],
   });
 
   constructor() {
@@ -143,6 +145,8 @@ export class ProductForm {
         image,
         material: value.material.trim() || undefined,
         notes: value.notes.trim() || undefined,
+        stock: Math.max(0, Math.round(value.stock)),
+        visible: value.visible,
       };
 
       if (this.isEdit()) {
@@ -170,7 +174,7 @@ export class ProductForm {
 
   private async load(id: number): Promise<void> {
     this.loadingProduct.set(true);
-    const product = await firstValueFrom(this.products.getById(id));
+    const product = await firstValueFrom(this.products.getByIdAdmin(id));
     this.loadingProduct.set(false);
 
     if (!product) {
@@ -186,6 +190,8 @@ export class ProductForm {
       categorySlug: product.categorySlug,
       material: product.material ?? '',
       notes: product.notes ?? '',
+      stock: product.stock,
+      visible: product.visible,
     });
   }
 

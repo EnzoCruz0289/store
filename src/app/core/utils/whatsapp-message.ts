@@ -59,4 +59,13 @@ export function buildWhatsAppUrl(phone: string, order: Order): string | null {
   }
 
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+
+  
+}
+export function buildCustomerWhatsAppUrl(order: Order): string | null {
+  if (!/^3\d{9}$/.test(order.phone)) {
+    return null;
+  }
+  const text = `Hola ${order.customerName}, te escribimos de MiTienda por tu pedido ${formatOrderNumber(order.id)}.`;
+  return `https://wa.me/57${order.phone}?text=${encodeURIComponent(text)}`;
 }

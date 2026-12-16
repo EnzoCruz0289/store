@@ -1,4 +1,4 @@
-export type OrderStatus = 'pending' | 'paid' | 'shipped' | 'cancelled';
+export type OrderStatus = 'pending' | 'completed' | 'cancelled';
 export type PaymentMethod = 'cod' | 'transfer';
 
 export interface OrderItem {
@@ -12,8 +12,10 @@ export interface Order {
   status: OrderStatus;
   total: number;
   createdAt: string;
+  completedAt?: string;
   paymentMethod: PaymentMethod;
   customerName: string;
+  customerEmail: string;
   phone: string;
   address: string;
   city: string;
@@ -38,8 +40,7 @@ export interface OrderResult {
 
 export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
   pending: 'Pendiente',
-  paid: 'Pagado',
-  shipped: 'Enviado',
+  completed: 'Completado',
   cancelled: 'Cancelado',
 };
 
