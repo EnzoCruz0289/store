@@ -1,13 +1,132 @@
-@if (category(); as cat) {
-  <h1 class="text-2xl font-bold">{{ cat.name }}</h1>
+<section class="mx-auto max-w-6xl px-4 py-8">
+  <h1 class="text-2xl font-bold">{{ title() }}</h1>
 
-  <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    @for (product of products(); track product.id) {
-      <app-product-card [product]="product" />
-    } @empty {
-      <p class="col-span-full text-gray-600">Aún no hay productos en esta categoría.</p>
+  @if (!unknownCategory()) {
+    <form
+      [formGroup]="form"
+      (ngSubmit)="apply()"
+      class="mt-6 grid gap-4 rounded-lg border border-gray-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-6"
+    >
+      <div class="sm:col-span-2">
+        <label for="f-q" class="block text-sm font-medium">Buscar</label>
+        <input
+          id="f-q"
+          type="search"
+          formControlName="q"
+          maxlength="50"
+          placeholder="Ej: camiseta algodón"
+          class="mt-1 w-full rounded border border-gray-300 px-3 py-2"
+        />
+      </div>
+
+      <div>
+        <label for="f-sort" class="block text-sm font-medium">Ordenar por</label>
+        <select
+          id="f-sort"
+          formControlName="sort"
+          class="mt-1 w-full rounded border border-gray-300 px-3 py-2"
+        >
+          @for (option of sortOptions; track option) {
+            <option [value]="option">{{ sortLabels[option] }}</option>
+          }
+        </select>
+      </div>
+
+      <div>
+        <label for="f-min" class="block text-sm font-medium">Precio mínimo</label>
+        <input
+          id="f-min"
+          type="text"
+          inputmode="numeric"
+          formControlName="min"
+          placeholder="0"
+          class="mt-1 w-full rounded border border-gray-300 px-3 py-2"
+        />
+      </div>
+
+      <div>
+        <label for="f-max" class="block text-sm font-medium">Precio máximo</label>
+        <input
+          id="f-max"
+          type="text"
+          inputmode="numeric"
+          formControlName="max"
+          placeholder="Sin límite"
+          class="mt-1 w-full rounded border border-gray-300 px-3 py-2"
+        />
+      </div>
+
+      <div class="flex items-end gap-2">
+        <button
+          type="submit"
+          class="rounded bg-gray-900 px-4 py-2 text-white hover:bg-gray-700"
+        >
+          Aplicar
+        </button>
+      </div>
+
+      <label class="flex items-center gap-2 text-sm sm:col-span-2 lg:col-span-6">
+        <input type="checkbox" formControlName="stock" />
+        Mostrar solo productos disponibles
+      </label>
+    </form>
+  }
+
+  @if (hasFilters()) {
+    <button type="button" (click)="clear()" class="mt-3 text-sm text-blue-700 underline">
+      Quitar todos los filtros
+    </button>
+  }
+
+  <div class="mt-6" aria-live="polite">
+    @if (result(); as r) {
+      @if (r.failed) {
+        <p class="rounded border border-red-200 bg-red-50 p-4 text-red-800">
+          No pudimos cargar los productos. Intenta de nuevo en un momento.
+          @if (query().page > 1) {
+            <a [routerLink]="[]" [queryParams]="{ pagina: null }" queryParamsHandling="merge"
+              class="underline">Volver a la primera página</a>
+          }
+        </p>
+      } @else {
+        <p class="mb-4 text-sm text-gray-600">
+          {{ r.total }} {{ r.total === 1 ? 'producto' : 'productos' }}
+        </p>
+
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          @for (product of r.items; track product.id) {
+            <app-product-card [product]="product" />
+          } @empty {
+            <div class="col-span-full rounded border border-gray-200 p-8 text-center">
+              <p class="text-gray-700">No encontramos productos con esos criterios.</p>
+              @if (hasFilters()) {
+                <button type="button" (click)="clear()"
+                  class="mt-3 rounded bg-gray-900 px-4 py-2 text-white">
+                  Quitar filtros
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        @if (totalPages() > 1) {
+          <nav class="mt-8 flex flex-wrap justify-center gap-2" aria-label="Paginación">
+            @for (p of pages(); track p) {
+              <a
+                [routerLink]="[]"
+                [queryParams]="{ pagina: p === 1 ? null : p }"
+                queryParamsHandling="merge"
+                [attr.aria-current]="p === query().page ? 'page' : null"
+                class="rounded border px-3 py-1"
+                [class.bg-gray-900]="p === query().page"
+                [class.text-white]="p === query().page"
+              >{{ p }}</a>
+            }
+          </nav>
+        }
+      }
+    } @else {
+      <p class="text-gray-600">Cargando productos…</p>
     }
   </div>
-} @else {
-  <h1 class="text-2xl font-bold">Categoría no encontrada</h1>
-}
+</section>

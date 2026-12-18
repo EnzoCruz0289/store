@@ -12,6 +12,9 @@ export const routes: Routes = [
     title: 'Catálogo',
     loadComponent: () => import('./features/catalog/catalog').then((m) => m.Catalog),
   },
+  { 
+    path: 'buscar', loadComponent: () => import('./features/catalog/catalog').then((m) => m.Catalog)
+  },
   {
     path: 'producto/:id',
     title: 'Detalle del producto',

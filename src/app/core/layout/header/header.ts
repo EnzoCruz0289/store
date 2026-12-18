@@ -20,6 +20,13 @@ export class Header {
     this.menuOpen.update((open) => !open);
   }
 
+  protected search(term: string): void {
+    this.menuOpen.set(false);
+    void this.router.navigate(['/buscar'], {
+      queryParams: { q: term.trim() || null },
+    });
+  }
+  
   protected async signOut(): Promise<void> {
     await this.auth.signOut();
     this.menuOpen.set(false);

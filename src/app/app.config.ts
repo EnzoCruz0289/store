@@ -1,5 +1,5 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { provideRouter, withComponentInputBinding, withInMemoryScrolling  } from '@angular/router';
 import { routes } from './app.routes';
 import { LOCALE_ID } from '@angular/core';                    // nuevo
 import { registerLocaleData } from '@angular/common';         // nuevo
@@ -12,7 +12,13 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes, withComponentInputBinding()),
+    provideRouter(
+  routes,
+  withComponentInputBinding(),
+  withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
+),
      { provide: LOCALE_ID, useValue: 'es-CO' },                // nuevo
+     
   ]
   
 };

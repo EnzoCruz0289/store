@@ -30,9 +30,9 @@
             {{ user.email }}
           </span>
           @if (auth.isAdmin()) {
-  <a routerLink="/admin" class="font-medium text-indigo-600 hover:underline">Administración</a>
-}
-<a routerLink="/mis-pedidos" class="hover:text-indigo-600">Mis pedidos</a>
+            <a routerLink="/admin" class="font-medium text-indigo-600 hover:underline">Administración</a>
+          }
+          <a routerLink="/mis-pedidos" class="hover:text-indigo-600">Mis pedidos</a>
           <button type="button" class="hover:underline" (click)="signOut()">
             Cerrar sesión
           </button>
@@ -56,6 +56,26 @@
       >
         Menú
       </button>
+    </div>
+  </div>
+
+  <!-- Fila del buscador -->
+  <div class="border-t bg-gray-50">
+    <div class="mx-auto max-w-6xl px-4 py-2.5">
+      <form class="flex gap-2" (submit)="$event.preventDefault(); search(box.value)">
+        <input
+          #box
+          type="search"
+          name="q"
+          maxlength="50"
+          placeholder="Buscar productos…"
+          aria-label="Buscar productos"
+          class="w-full rounded border border-gray-300 bg-white px-3 py-1.5"
+        />
+        <button type="submit" class="rounded bg-gray-900 px-3 py-1.5 text-white">
+          Buscar
+        </button>
+      </form>
     </div>
   </div>
 
