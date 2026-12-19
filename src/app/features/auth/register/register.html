@@ -64,7 +64,18 @@
           {{ message }}
         </p>
       }
-
+<label class="flex items-start gap-2 text-sm">
+  <input type="checkbox" formControlName="acceptTerms" class="mt-1" />
+  <span>
+    He leído y acepto los
+    <a routerLink="/terminos" target="_blank" class="underline">términos y condiciones</a> y la
+    <a routerLink="/privacidad" target="_blank" class="underline">política de privacidad</a>, y
+    autorizo el tratamiento de mis datos para crear mi cuenta.
+  </span>
+</label>
+@if (form.controls.acceptTerms.touched && form.controls.acceptTerms.invalid) {
+  <p class="text-sm text-red-700">Debes aceptar para poder continuar.</p>
+}
       <button
         type="submit"
         [disabled]="loading()"

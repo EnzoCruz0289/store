@@ -39,7 +39,10 @@ export class AuthService {
   }
 
   async signUp(email: string, password: string): Promise<SignUpResult> {
-    const { data, error } = await this.supabase.auth.signUp({ email, password });
+    const { data, error } = await this.supabase.auth.signUp({ email, password,
+  options: {
+    emailRedirectTo: `${window.location.origin}/login`,
+  }, });
     if (error) {
       return { error: this.translate(error), needsConfirmation: false };
     }
