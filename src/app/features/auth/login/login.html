@@ -30,6 +30,7 @@
       @if (hasError('password', 'required')) {
         <p class="mt-1 text-sm text-red-600" role="alert">La contraseña es obligatoria.</p>
       }
+      <a routerLink="/olvide-contrasena" class="text-sm text-blue-700 underline">¿Olvidaste tu contraseña?</a>
     </div>
 
     @if (errorMessage(); as message) {

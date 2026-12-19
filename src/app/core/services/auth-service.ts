@@ -19,10 +19,14 @@ export class AuthService {
   readonly user = computed<User | null>(() => this._session()?.user ?? null);
   readonly isLoggedIn = computed(() => this.user() !== null);
   readonly isAdmin = computed(() => this.user()?.app_metadata?.['role'] === 'admin');
+  readonly recovering = signal(false);  
 
   constructor() {
     this.initialized = new Promise<void>((resolve) => {
-      this.supabase.auth.onAuthStateChange((_event, session) => {
+      this.supabase.auth.onAuthStateChange((event, session) => {  
+        if (event === 'PASSWORD_RECOVERY') {
+          this.recovering.set(true);
+        }   
         this._session.set(session);
         this._ready.set(true);
         resolve();
@@ -46,6 +50,18 @@ export class AuthService {
     const { error } = await this.supabase.auth.signInWithPassword({ email, password });
     return error ? this.translate(error) : null;
   }
+  async requestPasswordReset(email: string): Promise<void> {
+  const { error } = await this.supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}/nueva-contrasena`,
+  });
+  if (error) throw error;
+}
+
+async updatePassword(password: string): Promise<void> {
+  const { error } = await this.supabase.auth.updateUser({ password });
+  if (error) throw error;
+  this.recovering.set(false);
+}
 
   async signOut(): Promise<void> {
     await this.supabase.auth.signOut();

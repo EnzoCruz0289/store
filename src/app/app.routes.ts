@@ -49,6 +49,8 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/auth/register/register').then((m) => m.Register),
   },
+  { path: 'olvide-contrasena', loadComponent: () => import('./features/auth/forgot-password/forgot-password').then((m) => m.ForgotPassword) },
+{ path: 'nueva-contrasena', loadComponent: () => import('./features/auth/update-password/update-password').then((m) => m.UpdatePassword) },
   {
     path: 'admin',
     title: 'Administración',
