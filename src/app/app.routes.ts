@@ -51,6 +51,9 @@ export const routes: Routes = [
   },
   { path: 'olvide-contrasena', loadComponent: () => import('./features/auth/forgot-password/forgot-password').then((m) => m.ForgotPassword) },
 { path: 'nueva-contrasena', loadComponent: () => import('./features/auth/update-password/update-password').then((m) => m.UpdatePassword) },
+{ path: 'privacidad', loadComponent: () => import('./features/legal/privacy/privacy').then((m) => m.Privacy) },
+{ path: 'terminos', loadComponent: () => import('./features/legal/terms/terms').then((m) => m.Terms) },
+{ path: 'devoluciones', loadComponent: () => import('./features/legal/returns/returns').then((m) => m.Returns) },
   {
     path: 'admin',
     title: 'Administración',

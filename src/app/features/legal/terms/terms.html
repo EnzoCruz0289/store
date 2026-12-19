@@ -1,0 +1,93 @@
+<article class="legal mx-auto max-w-3xl px-4 py-12">
+  <h1>Términos y condiciones</h1>
+  <p>Última actualización: {{ business.lastUpdate }}</p>
+
+  <h2>1. Quiénes somos</h2>
+  <p>
+    Este sitio es operado por {{ business.legalName }}, identificado con {{ business.taxId }},
+    bajo el nombre «{{ business.name }}», con domicilio en {{ business.city }}. Puedes
+    contactarnos en {{ business.email }} o por <a [href]="whatsapp">WhatsApp</a>.
+  </p>
+
+  <h2>2. Qué ofrecemos</h2>
+  <p>
+    Vendemos productos de varias categorías (ropa, tecnología, maquillaje, mascotas y otras). En
+    cada producto encontrarás su descripción, precio y disponibilidad. Las imágenes son
+    referenciales y pueden variar ligeramente del producto real.
+  </p>
+
+  <h2>3. Tu cuenta</h2>
+  <p>
+    Para hacer un pedido debes crear una cuenta con datos verdaderos y ser mayor de edad. Eres
+    responsable de mantener en reserva tu contraseña y de la actividad de tu cuenta.
+  </p>
+
+  <h2>4. Precios</h2>
+  <p>
+    Los precios están en pesos colombianos (COP). Si detectamos un error evidente de precio,
+    te lo informaremos antes de confirmar el pedido y podrás aceptarlo con el precio correcto o
+    cancelarlo.
+  </p>
+
+  <h2>5. Cómo funciona un pedido</h2>
+  <ul>
+    <li>Eliges productos, los agregas al carrito y confirmas tus datos de entrega.</li>
+    <li>Guardamos tu pedido y te mostramos un botón para enviarlo por WhatsApp.</li>
+    <li>Confirmamos contigo la disponibilidad, el valor total y el envío por WhatsApp.</li>
+    <li>Pagas por transferencia o contra entrega, según lo que acordemos.</li>
+    <li>Preparamos y despachamos tu pedido.</li>
+  </ul>
+  <p>
+    El pedido queda en firme cuando lo confirmamos contigo. Mientras tanto aparece como
+    «pendiente» en tu cuenta, en la sección «Mis pedidos».
+  </p>
+
+  <h2>6. Disponibilidad</h2>
+  <p>
+    El inventario se descuenta cuando completamos tu pedido, no cuando lo envías. Si un producto
+    se agotó antes de confirmarlo, te avisaremos y podrás esperar la reposición, cambiarlo o
+    cancelar el pedido sin costo.
+  </p>
+
+  <h2>7. Pagos</h2>
+  <p>
+    Aceptamos pago por transferencia y contra entrega. Los datos para la transferencia te los
+    damos por WhatsApp al confirmar tu pedido. No pedimos datos de tarjetas en este sitio.
+  </p>
+
+  <h2>8. Envíos y entrega</h2>
+  <p>
+    El plazo estimado de entrega es: {{ business.deliveryTime }}. El costo de envío, si lo hay,
+    te lo informamos antes de que pagues.
+  </p>
+
+  <h2>9. Retracto, devoluciones y garantía</h2>
+  <p>
+    Consulta la página de <a routerLink="/devoluciones">devoluciones y retracto</a> para conocer
+    tus derechos y cómo ejercerlos.
+  </p>
+
+  <h2>10. Peticiones, quejas y reclamos</h2>
+  <p>
+    Escríbenos a {{ business.email }} o por <a [href]="whatsapp">WhatsApp</a> y te
+    responderemos lo antes posible. También puedes acudir a la Superintendencia de Industria y
+    Comercio (SIC).
+  </p>
+
+  <h2>11. Datos personales</h2>
+  <p>
+    Tratamos tus datos según nuestra <a routerLink="/privacidad">política de privacidad</a>.
+  </p>
+
+  <h2>12. Propiedad intelectual</h2>
+  <p>
+    Los textos, imágenes y el diseño de este sitio pertenecen a su titular o se usan con
+    autorización. No puedes copiarlos ni usarlos comercialmente sin permiso.
+  </p>
+
+  <h2>13. Ley aplicable y cambios</h2>
+  <p>
+    Estos términos se rigen por las leyes de Colombia. Podemos actualizarlos; la versión vigente
+    es la publicada en esta página.
+  </p>
+</article>

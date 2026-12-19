@@ -33,6 +33,7 @@ export class Checkout {
     city: ['', [Validators.required]],
     notes: [''],
     paymentMethod: ['cod' as PaymentMethod, [Validators.required]],
+    acceptTerms: [false, [Validators.requiredTrue]],
   });
 
   protected hasError(field: string, error: string): boolean {

@@ -10,6 +10,7 @@
       <p class="mt-4 text-gray-700">
         Falta un último paso: envíanos el pedido por WhatsApp para coordinar el pago y el envío.
       </p>
+    
       <a
         [href]="url"
         target="_blank"
@@ -145,7 +146,23 @@
           {{ message }}
         </p>
       }
+<label class="flex items-start gap-2 text-sm">
+  <input type="checkbox" formControlName="acceptTerms" class="mt-1" />
+  <span>
+    He leído y acepto los
+    <a routerLink="/terminos" target="_blank" class="underline">términos y condiciones</a> y la
+    <a routerLink="/privacidad" target="_blank" class="underline">política de privacidad</a>, y
+    autorizo el tratamiento de mis datos para procesar este pedido.
+  </span>
+</label>
+@if (form.controls.acceptTerms.touched && form.controls.acceptTerms.invalid) {
+  <p class="text-sm text-red-700">Debes aceptar para poder continuar.</p>
+}
 
+<p class="text-sm text-gray-600">
+  Al ser una compra por internet, tienes derecho de retracto. Conoce las condiciones en
+  <a routerLink="/devoluciones" target="_blank" class="underline">Devoluciones y retracto</a>.
+</p>
       <button
         type="submit"
         [disabled]="submitting()"

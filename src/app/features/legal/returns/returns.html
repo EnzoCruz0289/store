@@ -1,0 +1,48 @@
+<article class="legal mx-auto max-w-3xl px-4 py-12">
+  <h1>Devoluciones, retracto y garantía</h1>
+  <p>Última actualización: {{ business.lastUpdate }}</p>
+
+  <h2>1. Derecho de retracto</h2>
+  <p>
+    Como compras a distancia (por internet), tienes derecho a arrepentirte de tu compra y
+    devolver el producto, sin tener que explicar el motivo, dentro de los
+    {{ legal.retractoBusinessDays }} días hábiles siguientes a la entrega. Este derecho está en el
+    artículo 47 del Estatuto del Consumidor (Ley 1480 de 2011).
+  </p>
+
+  <h2>2. Cómo ejercerlo</h2>
+  <ul>
+    <li>
+      Avísanos por escrito dentro del plazo: por correo a {{ business.email }} o por
+      <a [href]="whatsapp">WhatsApp</a>. Indica tu nombre y el número de tu pedido.
+    </li>
+    <li>Devuelve el producto dentro del mismo plazo, en las mismas condiciones en que lo recibiste, con sus empaques y accesorios.</li>
+    <li>Los costos de transporte de la devolución los asume el consumidor.</li>
+  </ul>
+
+  <h2>3. Devolución del dinero</h2>
+  <p>
+    Cuando recibamos el producto, te devolveremos el dinero a más tardar en
+    {{ legal.refundCalendarDays }} días calendario, por el mismo medio de pago o el que acordemos
+    contigo.
+  </p>
+
+  <h2>4. Casos en los que no aplica el retracto</h2>
+  <p>
+    La ley establece excepciones. Por ejemplo, los productos hechos o confeccionados a la medida
+    del cliente, y otros casos que el artículo 47 enumera. Si tienes dudas sobre un producto,
+    pregúntanos antes de comprarlo.
+  </p>
+
+  <h2>5. Productos defectuosos o diferentes a lo pedido</h2>
+  <p>
+    Si el producto llega dañado, con defectos o es distinto al que pediste, escríbenos
+    cuanto antes con fotos y tu número de pedido. Aplicamos la garantía legal del Estatuto del
+    Consumidor: según el caso, reparación, cambio o devolución del dinero.
+  </p>
+
+  <p class="mt-8">
+    Ver también: <a routerLink="/terminos">Términos y condiciones</a> ·
+    <a routerLink="/privacidad">Política de privacidad</a>
+  </p>
+</article>
